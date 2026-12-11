@@ -36,7 +36,7 @@
     if (!window.liff) return;
     liff.init({ liffId: LIFF_ID }).then(function(){
       if (!liff.isLoggedIn()) return;
-      return liff.getProfile().then(function(p){ LU = { token: liff.getIDToken(), name: p.displayName }; send(); });
+      return liff.getProfile().then(function(p){ LU = { token: liff.getIDToken() || "", access: liff.getAccessToken() || "", name: p.displayName }; send(); });
     }).catch(function(err){ console.log("LIFF", err); });
   })();
 </script>
